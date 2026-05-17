@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý thuốc</title>
+</head>
+
+<body>
+
+    <h1>Quản lý thuốc</h1>
+
+    <input type="text" id="drugName" placeholder="Nhập tên thuốc">
+
+    <button onclick="addDrug()">Thêm thuốc</button>
+
+    <ul id="drugList"></ul>
+
+    <script>
+        function addDrug() {
+
+            const input = document.getElementById("drugName");
+
+            const drugName = input.value;
+
+            if (drugName === "") {
+                alert("Vui lòng nhập tên thuốc");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            li.textContent = drugName;
+
+            document.getElementById("drugList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
